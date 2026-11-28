@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -50,6 +50,9 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 = Can I customize the block style? =
 Yes! The block uses the standard WordPress style controls in the block's Styles tab: background and text color, typography (including your theme's font sizes and fluid typography), padding, margin, border and shadow. Citation typography and the maximum width have their own panels in the same tab. Themes can also set defaults for the block in theme.json.
 
+= Can the quote look different on phones and tablets? =
+Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mobile tabs you can set a smaller quote and citation font size, padding, button size and corner radius, and the alignment for each screen size. Picking a tab also switches the editor preview to that device.
+
 = Can I disable certain social icons? =
 Absolutely. Toggle each icon in block settings.
 
@@ -71,6 +74,11 @@ Works with any modern WordPress theme.
 5. Customize the border, spacing, and padding of your quote block using Gutenberg controls.
 
 == Changelog ==
+
+= 3.2.2 =
+
+* Add animated GIF in README (#12)
+* Enable Device-Specific Style Controls & Fluid Typography for Improved Mobile UX (#16)
 
 = 3.2.1 =
 * Use the editor's standard color, typography, spacing, border and shadow controls for the block
