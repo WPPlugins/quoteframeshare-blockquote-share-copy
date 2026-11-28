@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 3.2.0.1
+Stable tag: 3.2.0.2
 Requires PHP: 8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -48,7 +48,7 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 == Frequently Asked Questions ==
 
 = Can I customize the block style? =
-Yes! You can change background, text, border, shadow, padding, margin, and typography for both quote and citation.
+Yes! The block uses the standard WordPress style controls in the block's Styles tab: background and text color, typography (including your theme's font sizes and fluid typography), padding, margin, border and shadow. Citation typography and the maximum width have their own panels in the same tab. Themes can also set defaults for the block in theme.json.
 
 = Can I disable certain social icons? =
 Absolutely. Toggle each icon in block settings.
@@ -71,6 +71,10 @@ Works with any modern WordPress theme.
 5. Customize the border, spacing, and padding of your quote block using Gutenberg controls.
 
 == Changelog ==
+
+= 3.2.0.2 =
+- Changed the stable tag 
+- Changed the tested version for WordPress compatibility
 
 = 3.2.0.1 =  
 - Minor fix: Issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
@@ -102,6 +106,10 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.2.0.2 =
+- Changed the stable tag 
+- Changed the tested version for WordPress compatibility
 
 = 3.2.0.1 =
 Fixes Issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
