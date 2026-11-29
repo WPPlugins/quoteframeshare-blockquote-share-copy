@@ -2,7 +2,7 @@
 /**
  * Plugin Name: QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share
  * Description: Easily add bordered blockquotes with citations. Copy or share quotes on social media in one click. Lightweight, SEO-friendly Gutenberg plugin for beginners.
- * Version: 3.2.5
+ * Version: 3.2.7
  * Author: Satyam Vishwakarma (Satya)
  * Author URI: https://profiles.wordpress.org/hellosatya/
  * Plugin URI: https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/
@@ -21,7 +21,7 @@ if ( ! defined( 'QUOTEFRAMESHARE_VERSION' ) ) {
 	/**
 	 * Define the plugin version.
 	 */
-	define( 'QUOTEFRAMESHARE_VERSION', '3.2.5' );
+	define( 'QUOTEFRAMESHARE_VERSION', '3.2.7' );
 }
 
 
@@ -119,10 +119,12 @@ function quoteframeshare_plain_text( $html ) {
 function quoteframeshare_share_urls( $text, $url ) {
 	$with_url = trim( $text . ' ' . $url );
 	return array(
-		'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) . ( '' !== $text ? '&quote=' . rawurlencode( $text ) : '' ),
+		// Facebook takes only the link (it ignores any text parameter) and
+		// shows the page's own title, description and image.
+		'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ),
 		'whatsapp' => 'https://wa.me/?text=' . rawurlencode( $with_url ),
 		'telegram' => 'https://t.me/share/url?url=' . rawurlencode( $url ) . ( '' !== $text ? '&text=' . rawurlencode( $text ) : '' ),
-		'x'        => 'https://twitter.com/intent/tweet?text=' . rawurlencode( $with_url ),
+		'x'        => 'https://x.com/intent/post?text=' . rawurlencode( $with_url ),
 	);
 }
 
@@ -340,7 +342,9 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		$html .= '<p>' . wp_kses_post( $a['quote'] ) . '</p>';
 	}
 	if ( '' !== $cite_text ) {
-		$cite_style = 'font-size:' . (float) $a['citationFontSize'] . 'px;';
+		// A custom property, not font-size, so the Responsive panel can override it
+		// from the stylesheet (style.scss) without !important.
+		$cite_style = '--qfs-cite:' . (float) $a['citationFontSize'] . 'px;';
 		if ( 'inherit' !== $a['citationFontFamily'] ) {
 			$cite_style .= 'font-family:' . $a['citationFontFamily'] . ';';
 		}
@@ -353,8 +357,13 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		$html .= '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
 	}
 
+	// A citation on its own is shown without Copy or share buttons.
+	if ( '' === $quote_text ) {
+		return $html . '</blockquote>';
+	}
+
 	$size     = (float) $a['btnSize'] > 0 ? (float) $a['btnSize'] : 64;
-	$btn_size = 'width:' . $size . 'px;height:' . $size . 'px;';
+	$btn_size = '--qfs-btn:' . $size . 'px;'; // Applied by style.scss, overridable per device.
 	$buttons  = '';
 
 	if ( $a['showCopy'] ) {

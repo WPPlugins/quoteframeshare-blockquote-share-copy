@@ -3,8 +3,8 @@ Contributors: hellosatya, bhargavbhandari90, hchouhan, mkrndmane
 Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 3.2.5
+Tested up to: 7.2
+Stable tag: 3.2.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -58,6 +58,9 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 = Can I disable certain social icons? =
 Absolutely. Toggle each icon in block settings.
 
+= Why does Facebook share only the link, not the quote? =
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+
 = Does it support Hindi or Unicode text? =
 Yes, any language or script is supported.
 
@@ -69,13 +72,30 @@ Works with any modern WordPress theme.
 
 == Screenshots ==
 
-1. A beautifully styled quote block using the QuoteFrameShare plugin. 
-2. Shows border, background, shadow, and citation styling with copy and share buttons.
-3. Apply box shadow and background color for an elegant and professional quote appearance.
+1. A beautifully styled quote block using the QuoteFrameShare plugin.
+2. Style the quote with the block editor's standard controls: text and background color, font size and line height.
+3. Set padding, margin, border, corner radius and shadow in the Dimensions and Borders panels.
 4. Easily control the visibility and size of the copy/share icons from block settings.
-5. Customize the border, spacing, and padding of your quote block using Gutenberg controls.
+5. Give the citation its own font size, family, weight and color, and set the block's maximum width.
+6. Use the Responsive panel to change sizes, padding and alignment for tablets and phones; the editor previews each device.
+7. On the page: the same quotes on desktop and on a phone, where the Responsive settings make the text and buttons smaller.
 
 == Changelog ==
+
+= 3.2.7 =
+
+* Themes can restyle the quote without !important
+* Smaller plugin: no sourcemaps or empty editor stylesheet
+
+= 3.2.6 =
+
+* The editor shows the same icons as the published quote
+* Quotes stay readable if the plugin is deactivated
+* Share on X with the current x.com link
+* Facebook share sends only the page link
+* Themes can restyle the share buttons without !important
+* A quote without quote text shows just the citation
+* Smaller plugin: no Font Awesome files
 
 = 3.2.5 =
 
@@ -144,6 +164,12 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.2.7 =
+Themes can restyle the quote without !important, the plugin is smaller (no sourcemaps or empty editor stylesheet), and quotes added with 3.2.4 or 3.2.5 get the readable fallback the next time you update their post.
+
+= 3.2.6 =
+Same icons in the editor as on the page, no Font Awesome files (the plugin is about 1 MB smaller), quotes stay readable if the plugin is deactivated, and current X share links.
 
 = 3.2.5 =
 Readme update: the full changelog for 3.2.3 and 3.2.4 on WordPress.org. No code changes.
