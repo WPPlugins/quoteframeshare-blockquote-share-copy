@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 3.2.8
+Stable tag: 3.2.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,6 +81,10 @@ Works with any modern WordPress theme.
 7. On the page: the same quotes on desktop and on a phone, where the Responsive settings make the text and buttons smaller.
 
 == Changelog ==
+
+= 3.2.9 =
+
+* Older quotes moved with the WordPress Importer open without block recovery
 
 = 3.2.8 =
 
@@ -168,6 +172,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.2.9 =
+Fixes "Attempt Block Recovery" on older quotes after moving posts with the WordPress Importer. Quotes that were already imported open normally after updating.
 
 = 3.2.8 =
 Fixes the position of the “Copied!” message: it now always shows on its own row under the buttons.
